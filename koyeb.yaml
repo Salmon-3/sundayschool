@@ -1,0 +1,32 @@
+name: sundayschool
+services:
+  - name: sundayschool-api
+    type: web
+    git:
+      repository: github.com/Salmon-3/sundayschool
+      branch: main
+    build:
+      buildpack:
+        build_command: ""
+      dockerfile:
+        dockerfile: Dockerfile
+    ports:
+      - port: 8080
+        protocol: http
+    env:
+      - key: MYSQLHOST
+        value: ""         # ← Fill in from Aiven: e.g. mysql-xxxxx.aivencloud.com
+      - key: MYSQLPORT
+        value: ""         # ← Fill in from Aiven: e.g. 12345
+      - key: MYSQLDATABASE
+        value: ""         # ← Fill in from Aiven: e.g. defaultdb
+      - key: MYSQLUSER
+        value: ""         # ← Fill in from Aiven: e.g. avnadmin
+      - key: MYSQLPASSWORD
+        value: ""         # ← Fill in from Aiven: secret
+    health_checks:
+      - port: 8080
+        protocol: http
+        path: /
+        initial_delay_seconds: 30
+        period_seconds: 10
